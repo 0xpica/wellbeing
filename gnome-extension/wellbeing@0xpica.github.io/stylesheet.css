@@ -1,0 +1,61 @@
+/* The notch: a pill next to the clock that changes colour with context. */
+.wellbeing-notch {
+  -natural-hpadding: 4px;
+  -minimum-hpadding: 4px;
+}
+
+.wellbeing-pill {
+  spacing: 6px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  transition-duration: 300ms;
+}
+
+.wellbeing-notch:hover .wellbeing-pill,
+.wellbeing-notch:active .wellbeing-pill,
+.wellbeing-notch:checked .wellbeing-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.wellbeing-pill .wellbeing-icon {
+  icon-size: 14px;
+}
+
+.wellbeing-pill StLabel {
+  font-weight: 600;
+  font-feature-settings: "tnum";
+}
+
+.wellbeing-pill.meeting  { background-color: rgba(53, 132, 228, 0.55); }
+.wellbeing-pill.soon     { background-color: rgba(230, 97, 0, 0.75); }
+.wellbeing-pill.alert    { background-color: rgba(224, 27, 36, 0.80); }
+.wellbeing-pill.break    { background-color: rgba(46, 194, 126, 0.65); }
+.wellbeing-pill.focus    { background-color: rgba(145, 65, 172, 0.70); }
+.wellbeing-pill.offline  { background-color: transparent; color: rgba(255, 255, 255, 0.45); }
+
+/* Dropdown */
+.wellbeing-menu-header {
+  font-weight: 700;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.6);
+  padding-top: 4px;
+}
+
+.wellbeing-event { spacing: 10px; }
+.wellbeing-event-time { font-feature-settings: "tnum"; min-width: 92px; color: rgba(255, 255, 255, 0.75); }
+.wellbeing-event-dot { width: 4px; border-radius: 2px; background-color: #3584e4; }
+.wellbeing-event.past { color: rgba(255, 255, 255, 0.4); }
+.wellbeing-event.now .wellbeing-event-title { font-weight: 700; }
+.wellbeing-join { color: #78aeed; font-size: 0.9em; }
+
+.wellbeing-buttons { spacing: 8px; }
+.wellbeing-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.wellbeing-status { color: rgba(255, 255, 255, 0.75); }
+
+.wellbeing-quote { width: 340px; font-style: italic; }
+.wellbeing-quote-author { color: rgba(255, 255, 255, 0.6); font-size: 0.9em; }
+.wellbeing-muted { color: rgba(255, 255, 255, 0.5); font-size: 0.85em; }

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wellbeing
+Comment=Calendar, breaks and focus sessions in one place
+Exec=gjs -m @APPDIR@/wellbeing-app.js
+Icon=io.github._0xpica.WellbeingApp
+Terminal=false
+Categories=Office;Calendar;
+Keywords=calendar;break;focus;pomodoro;reminder;wellbeing;
+StartupNotify=true
+StartupWMClass=io.github._0xpica.WellbeingApp

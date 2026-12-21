@@ -1,0 +1,15 @@
+[Unit]
+Description=Wellbeing personal assistant (calendar, breaks, focus, quotes)
+Documentation=https://github.com/0xpica/wellbeing
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=io.github._0xpica.Wellbeing
+ExecStart=%h/.local/bin/wellbeing daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

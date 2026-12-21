@@ -1,0 +1,8 @@
+{
+  "uuid": "wellbeing@0xpica.github.io",
+  "name": "Wellbeing Notch",
+  "description": "A notch in the top bar for the wellbeing assistant: next meeting, break timer, focus sessions and quotes.",
+  "shell-version": ["47", "48", "49", "50"],
+  "url": "https://github.com/0xpica/wellbeing",
+  "version": 1
+}
