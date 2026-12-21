@@ -2,6 +2,7 @@
 # Build release artifacts into dist/:
 #   wellbeing-VERSION-linux-ARCH.tar.gz   per-user install, any distro (./install.sh)
 #   wellbeing_VERSION_ARCH.deb            system-wide install for Debian/Ubuntu
+#   get.sh                                one-line installer (curl ... | bash)
 #   SHA256SUMS
 #
 # Usage: scripts/dist.sh [VERSION]   (default: git tag, else the VERSION file)
@@ -105,6 +106,7 @@ SH
 done
 
 rm -rf "$DIST/build"
+install -m755 scripts/get.sh "$DIST/get.sh"
 (cd "$DIST" && sha256sum -- * > SHA256SUMS)
 step "Done"
 ls -lh "$DIST"

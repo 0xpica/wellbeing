@@ -88,25 +88,38 @@ open app/ui/index.html            # preview the UI in a browser with sample data
 
 ## Install
 
-Wellbeing needs GNOME 47 or newer, plus `gjs` and WebKitGTK 4.1 for the app window.
-Download a release for your machine (`amd64` or `arm64`), then pick one of the options below.
+Wellbeing needs GNOME 47 or newer, plus `gjs` and WebKitGTK 4.1 for the app window
+(`sudo apt install gjs gir1.2-webkit2-4.1` on Ubuntu/Debian, `sudo dnf install gjs webkit2gtk4.1`
+on Fedora, `sudo pacman -S gjs webkit2gtk-4.1` on Arch).
 
-**Ubuntu / Debian (.deb, system-wide):**
-
-```sh
-sudo apt install ./wellbeing_0.1.0_amd64.deb
-```
-
-**Any distro (tarball, just for you, no root):**
+**One line, latest release, just for you (any distro, no root):**
 
 ```sh
-tar xzf wellbeing-0.1.0-linux-amd64.tar.gz
-cd wellbeing-0.1.0-linux-amd64
-./install.sh            # also how you update; ./uninstall.sh [--purge] removes it
+curl -fsSL https://github.com/0xpica/wellbeing/releases/latest/download/get.sh | bash
 ```
 
-On other distros, install the app's dependencies first: `sudo dnf install gjs webkit2gtk4.1` (Fedora)
-or `sudo pacman -S gjs webkit2gtk-4.1` (Arch).
+**One line, system-wide .deb (Ubuntu / Debian):**
+
+```sh
+curl -fsSL https://github.com/0xpica/wellbeing/releases/latest/download/get.sh | bash -s -- --deb
+```
+
+The script picks your architecture (x86_64 or arm64), downloads the latest
+[release](https://github.com/0xpica/wellbeing/releases/latest), checks it against `SHA256SUMS` and
+installs it. Run the same command again to update; settings and data are kept. Add
+`--version v0.1.0` to install a specific release.
+
+**Manually:** download a `.deb` or `.tar.gz` from the
+[releases page](https://github.com/0xpica/wellbeing/releases/latest), then:
+
+```sh
+sudo apt install ./wellbeing_*_amd64.deb
+# or
+tar xzf wellbeing-*-linux-amd64.tar.gz && cd wellbeing-*-linux-amd64 && ./install.sh
+```
+
+To remove a per-user install, run `./uninstall.sh` from the tarball (`--purge` also deletes
+settings and data), or `sudo apt remove wellbeing` for the .deb.
 
 **From source** (needs Go):
 
@@ -150,7 +163,7 @@ Then run `systemctl --user restart wellbeing`. The config file is created with m
 make update      # from source; or: scripts/update.sh [--skip-tests]
 ```
 
-From a release, run the new tarball's `./install.sh` or install the new `.deb`.
+From a release, run the install one-liner again (or the new tarball's `./install.sh`, or the new `.deb`).
 
 This replaces only program files: the binary, the app, the extension, the unit and the launcher.
 Your settings (`~/.config/wellbeing/config.toml`), tasks, notes and stats are backed up to
